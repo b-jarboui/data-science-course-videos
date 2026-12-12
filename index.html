@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script>
+/* Anonymous usage statistics (Microsoft Clarity). Skipped for QA (?qa=1) and local development. */
+(function(c,l,a,r,i,t,y){
+  if(/[?&]qa=1/.test(location.search)||/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)||location.protocol==="file:")return;
+  c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+  t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+  y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+})(window,document,"clarity", "script", "zrrqpj4nwo");
+</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1020">
+<title>Data Science · From Descriptive Statistics to AI · Free video course</title>
+<meta name="description" content="A free video course for everyone, no background needed: from descriptive statistics to artificial intelligence, each idea shown step by step, with practice apps.">
+<meta property="og:title" content="Data Science · From Descriptive Statistics to AI">
+<meta property="og:description" content="Free video course: short narrated lessons, every idea shown step by step, and practice apps to try it yourself.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://b-jarboui.github.io/data-science-course-videos/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Data Science, from descriptive statistics to AI: a free video course">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://b-jarboui.github.io/data-science-course-videos/og-cover.png">
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #0b1020;
+  --ink: #eef2ff;
+  --muted: #b2bdd9;
+  --dim: #8a97b8;
+  --cyan: #5ad7e8;
+  --cyan-soft: rgba(90, 215, 232, .12);
+  --cyan-edge: rgba(90, 215, 232, .42);
+  --amber: #fbbf24;
+  --amber-soft: rgba(251, 191, 36, .12);
+  --line: #344264;
+  --line-soft: #26314f;
+  --panel: #10172d;
+  --panel2: #151e39;
+  --mono: ui-monospace, Consolas, "Cascadia Mono", Menlo, "Courier New", monospace;
+  --sans: "Segoe UI", Inter, system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0;
+  color: var(--ink);
+  background:
+    radial-gradient(60rem 30rem at 10% -8rem, rgba(90, 215, 232, .14), rgba(11, 16, 32, 0) 65%) no-repeat,
+    radial-gradient(45rem 24rem at 100% -4rem, rgba(251, 191, 36, .07), rgba(11, 16, 32, 0) 65%) no-repeat,
+    var(--bg);
+  font: 1rem/1.55 var(--sans);
+  overflow-wrap: break-word;
+}
+a { color: var(--cyan); }
+:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+.wrap { width: min(100%, 64rem); margin-inline: auto; padding-inline: clamp(1rem, 4vw, 2rem); }
+.ic { display: inline-block; flex: none; vertical-align: middle; }
+
+/* ---------- Hero ---------- */
+.hero { padding-block: clamp(2rem, 6vw, 4.5rem) clamp(1.5rem, 4vw, 2.25rem); }
+.brand { display: flex; align-items: center; gap: .65rem; margin: 0; color: var(--cyan); font: 700 .8rem/1.2 var(--sans); letter-spacing: .12em; text-transform: uppercase; }
+h1 {
+  max-width: 20ch; margin: 1rem 0 .8rem;
+  font-size: clamp(2.05rem, 1.25rem + 3.8vw, 3.6rem); line-height: 1.06; letter-spacing: -.03em; text-wrap: balance;
+}
+h1 span { color: var(--cyan); }
+.promise { max-width: 52ch; margin: 0; color: var(--muted); font-size: clamp(1.05rem, 1rem + .45vw, 1.25rem); line-height: 1.5; text-wrap: pretty; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: .85rem 1.4rem; margin-top: 1.6rem; }
+.cta {
+  display: inline-flex; align-items: center; gap: .75rem; min-height: 52px; padding: .55rem 1.35rem .55rem .6rem;
+  border-radius: 999px; background: var(--cyan); color: #04131a; text-decoration: none; font-weight: 700; line-height: 1.2;
+  box-shadow: 0 12px 32px -12px rgba(90, 215, 232, .7);
+}
+.cta:hover { background: #82e5f2; }
+.cta-ic { width: 2.3rem; height: 2.3rem; display: grid; place-items: center; border-radius: 50%; background: #04131a; color: var(--cyan); }
+.cta small { display: block; font-weight: 600; font-size: .8rem; opacity: .8; }
+.stats { margin: 0; color: var(--muted); font-size: .95rem; }
+.stats b { color: var(--ink); }
+.steps { list-style: none; display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.6rem 0 0; padding: 0; }
+.steps li {
+  display: flex; align-items: center; gap: .55rem; padding: .4rem .85rem .4rem .4rem;
+  border: 1px solid var(--line-soft); border-radius: 999px; background: rgba(16, 23, 45, .75); color: var(--muted); font-size: .9rem;
+}
+.steps b { width: 1.65rem; height: 1.65rem; display: grid; place-items: center; border-radius: 50%; background: var(--panel2); color: var(--cyan); font-size: .8rem; border: 1px solid var(--line); }
+
+/* ---------- Search ---------- */
+.find { position: sticky; top: 0; z-index: 20; padding-block: .6rem; background: rgba(11, 16, 32, .9); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.find-in { display: flex; align-items: center; gap: .6rem; }
+.find label { position: relative; flex: 1; display: block; }
+.find label > .ic { position: absolute; left: .85rem; top: 50%; transform: translateY(-50%); line-height: 0; color: var(--dim); pointer-events: none; }
+.find input { display: block; }
+.find input {
+  width: 100%; min-height: 46px; padding: .6rem .9rem .6rem 2.5rem;
+  color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 12px; font: inherit;
+}
+.find input::placeholder { color: var(--dim); }
+.find input:focus { border-color: var(--cyan); outline: none; }
+.find-n { color: var(--muted); font-size: .85rem; white-space: nowrap; }
+.tool { min-height: 46px; padding: .5rem .9rem; color: var(--muted); background: transparent; border: 1px solid var(--line); border-radius: 12px; font: inherit; font-size: .875rem; cursor: pointer; white-space: nowrap; }
+.tool:hover { color: var(--ink); border-color: var(--cyan); }
+
+/* ---------- Units ---------- */
+.units { display: grid; gap: .75rem; padding-block: .5rem clamp(3rem, 7vw, 5rem); }
+.unit { scroll-margin-top: 4.5rem; background: rgba(16, 23, 45, .78); border: 1px solid var(--line-soft); border-radius: 16px; }
+.unit > summary {
+  cursor: pointer; list-style: none;
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto 1.25rem; grid-template-areas: "n t c x";
+  align-items: center; gap: .45rem .9rem; min-height: 64px; padding: .85rem clamp(.85rem, 2.5vw, 1.25rem);
+  border-radius: inherit;
+}
+.unit > summary::-webkit-details-marker { display: none; }
+.unit > summary:hover { background: rgba(26, 37, 72, .6); }
+.unit > summary::after {
+  content: ""; grid-area: x; justify-self: center; width: .5rem; height: .5rem;
+  border: solid var(--cyan); border-width: 0 2px 2px 0; transform: rotate(45deg) translate(-2px, -2px); transition: transform .15s;
+}
+.unit[open] > summary { border-bottom: 1px solid var(--line-soft); border-radius: 16px 16px 0 0; }
+.unit[open] > summary::after { transform: rotate(-135deg) translate(-2px, -2px); }
+.unit-n {
+  grid-area: n; padding: .38rem .65rem; border-radius: 999px; white-space: nowrap;
+  color: var(--cyan); background: var(--cyan-soft); border: 1px solid var(--cyan-edge);
+  font: 700 .72rem/1 var(--sans); letter-spacing: .1em; text-transform: uppercase;
+}
+.unit-t { grid-area: t; margin: 0; font-size: clamp(1.05rem, 1rem + .45vw, 1.3rem); line-height: 1.25; font-weight: 680; letter-spacing: -.01em; }
+.unit-c { grid-area: c; color: var(--muted); font-size: .85rem; white-space: nowrap; }
+@media (max-width: 40rem) {
+  .unit > summary { grid-template-columns: auto minmax(0, 1fr) 1.25rem; grid-template-areas: "n c x" "t t t"; }
+  .unit-c { justify-self: end; }
+}
+.chap { padding: .9rem clamp(.6rem, 2.5vw, 1.25rem) 1rem; }
+.chap + .chap { border-top: 1px solid var(--line-soft); }
+.chap-h { display: flex; align-items: baseline; gap: .55rem; margin: 0 0 .55rem; padding-inline: .35rem; font-size: 1.02rem; line-height: 1.35; font-weight: 650; }
+.chap-h span { color: var(--cyan); font: 650 .85rem/1 var(--mono); }
+.ls { list-style: none; margin: 0; padding: 0; display: grid; gap: .3rem; }
+.l {
+  display: grid; grid-template-columns: 3.6rem minmax(0, 1fr) auto; align-items: center; gap: .2rem .8rem;
+  min-height: 52px; padding: .55rem .75rem;
+  color: var(--ink); text-decoration: none; background: var(--panel2); border: 1px solid var(--line-soft); border-radius: 11px;
+}
+.l:hover { border-color: var(--cyan); background: #1a2548; }
+.l-id { color: var(--cyan); font: 650 .82rem/1.2 var(--mono); }
+.l-main { min-width: 0; }
+.l-t { display: block; font-weight: 620; line-height: 1.32; }
+.l-g { display: block; margin-top: .1rem; color: var(--muted); font-size: .875rem; line-height: 1.4; }
+.l-end { display: flex; align-items: center; gap: .5rem; }
+.try { padding: .16rem .55rem; border-radius: 999px; color: var(--amber); background: var(--amber-soft); border: 1px solid rgba(251, 191, 36, .45); font: 700 .72rem/1.3 var(--sans); white-space: nowrap; }
+.go { width: 2rem; height: 2rem; display: grid; place-items: center; border-radius: 50%; color: #04131a; background: var(--cyan); }
+.go .ic { margin-left: 2px; }
+@media (max-width: 40rem) {
+  .l { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "id end" "main main"; padding: .55rem .7rem; }
+  .l-id { grid-area: id; }
+  .l-main { grid-area: main; }
+  .l-end { grid-area: end; }
+  .l-g { display: none; }
+  .go { width: 1.75rem; height: 1.75rem; }
+}
+.empty { padding: 2rem; text-align: center; color: var(--muted); border: 1px dashed var(--line); border-radius: 16px; }
+
+/* ---------- Footer ---------- */
+footer { border-top: 1px solid var(--line-soft); color: var(--dim); font-size: .875rem; }
+.foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1.5rem; padding-block: 1.25rem calc(1.25rem + env(safe-area-inset-bottom)); }
+footer p { margin: 0; }
+.noscript { margin: 0 0 1rem; padding: 1rem; border: 1px solid var(--amber); border-radius: 10px; }
+</style>
+</head>
+<body>
+<header class="hero wrap">
+ <p class="brand">
+  <svg class="ic" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="8" fill="#10172d" stroke="#344264"/><path d="M8 24V8M8 24h16" stroke="#b2bdd9" stroke-width="1.6" stroke-linecap="round" fill="none"/><rect x="10.5" y="17" width="3" height="5" rx="1" fill="#5ad7e8"/><rect x="15.5" y="13" width="3" height="9" rx="1" fill="#5ad7e8"/><rect x="20.5" y="10" width="3" height="12" rx="1" fill="#5ad7e8" opacity=".6"/><circle cx="22" cy="8.5" r="2.4" fill="#fbbf24"/></svg>
+  Free video course · Data Science
+ </p>
+ <h1>From descriptive statistics <span>to artificial intelligence</span></h1>
+ <p class="promise">Narrated lessons for everyone, no background needed. Each idea is shown step by step, in time with the voice, before any formula.</p>
+ <div class="actions">
+  <a class="cta" id="start" href="#" hidden></a>
+  <p class="stats" id="stats"></p>
+ </div>
+ <ol class="steps" aria-label="How it works">
+  <li><b>1</b>Watch a short video</li>
+  <li><b>2</b>Read the key ideas</li>
+  <li><b>3</b>Practise in the app</li>
+ </ol>
+</header>
+
+<div class="find" id="find" hidden>
+ <div class="wrap find-in">
+  <label><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></span>
+   <input type="search" id="q" placeholder="Find a lesson (e.g. median, regression)" aria-label="Find a lesson" autocomplete="off">
+  </label>
+  <span class="find-n" id="qn" aria-live="polite"></span>
+  <button type="button" class="tool" id="fold">Close all</button>
+ </div>
+</div>
+
+<main class="wrap units" id="units" aria-label="Course units">
+ <noscript><p class="noscript">Please turn on JavaScript to see the list of lessons.</p></noscript>
+</main>
+
+<footer>
+ <div class="wrap foot">
+  <p><strong>Data Science · From Descriptive Statistics to AI</strong> · a free video course</p>
+  <p>Videos play from YouTube in privacy-enhanced mode.</p>
+ </div>
+</footer>
+
+<script type="module">
+import DATA from './data.js';
+import COURSE from './course.js';
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+const PLAY = '<svg class="ic" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>';
+
+const units = COURSE.map(u => ({ ...u, chapters: (u.chapters || []).map(c => ({ ...c, lessons: (c.lessons || []).filter(l => DATA[l.id]) })).filter(c => c.lessons.length) }))
+  .filter(u => u.chapters.length);
+let total = 0, apps = 0, first = null;
+
+const html = units.map((u, ui) => {
+  const ls = u.chapters.flatMap(c => c.lessons);
+  const ua = ls.filter(l => DATA[l.id].sim).length;
+  total += ls.length; apps += ua;
+  if (!first) first = ls[0];
+  const chaps = u.chapters.map(c =>
+    `<div class="chap"><h3 class="chap-h"><span>${esc(c.n)}</span>${esc(c.title)}</h3><ol class="ls">` +
+    c.lessons.map(l => {
+      const d = DATA[l.id];
+      const key = `${l.id} ${d.title} ${l.title} ${l.goal || ''} ${c.title} ${u.title}`.toLowerCase();
+      return `<li data-k="${esc(key)}"><a class="l" href="player.html?s=${encodeURIComponent(l.id)}">` +
+        `<span class="l-id">${esc(l.id)}</span>` +
+        `<span class="l-main"><span class="l-t">${esc(d.title)}</span>${l.goal ? `<span class="l-g">${esc(l.goal)}</span>` : ''}</span>` +
+        `<span class="l-end">${d.sim ? '<span class="try">Try it</span>' : ''}<span class="go" aria-hidden="true">${PLAY}</span></span></a></li>`;
+    }).join('') + '</ol></div>').join('');
+  return `<details class="unit" id="unit-${esc(u.n)}"${ui === 0 ? ' open' : ''}>` +
+    `<summary><span class="unit-n">Unit ${esc(u.n)}</span><h2 class="unit-t">${esc(u.title)}</h2>` +
+    `<span class="unit-c">${plural(ls.length, 'lesson')}${ua ? ` · ${ua} Try it` : ''}</span></summary>${chaps}</details>`;
+}).join('');
+
+$('units').innerHTML = html || '<p class="empty">The first lessons are coming soon.</p>';
+$('stats').innerHTML = total ? `<b>${units.length}</b> units · <b>${total}</b> video lessons · <b>${apps}</b> practice apps` : '';
+if (total) $('find').hidden = false;
+
+if (first) {
+  const a = $('start');
+  a.href = `player.html?s=${encodeURIComponent(first.id)}`;
+  a.innerHTML = `<span class="cta-ic" aria-hidden="true">${PLAY}</span><span>Start the course<small>Lesson ${esc(first.id)}</small></span>`;
+  a.hidden = false;
+}
+
+/* Find a lesson: filter rows, open units with matches */
+const all = [...document.querySelectorAll('.unit')];
+const before = new Map();
+$('q').addEventListener('input', () => {
+  const words = $('q').value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  if (!words.length) {
+    document.querySelectorAll('.ls li, .chap').forEach(x => { x.hidden = false; });
+    all.forEach(u => { u.hidden = false; if (before.has(u)) u.open = before.get(u); });
+    before.clear(); $('qn').textContent = ''; return;
+  }
+  if (!before.size) all.forEach(u => before.set(u, u.open));
+  let n = 0;
+  for (const u of all) {
+    let un = 0;
+    for (const c of u.querySelectorAll('.chap')) {
+      let cn = 0;
+      for (const li of c.querySelectorAll('li')) {
+        const ok = words.every(w => li.dataset.k.includes(w));
+        li.hidden = !ok; if (ok) cn += 1;
+      }
+      c.hidden = !cn; un += cn;
+    }
+    u.hidden = !un; u.open = !!un; n += un;
+  }
+  $('qn').textContent = n ? plural(n, 'lesson') : 'No lesson found';
+});
+$('fold').addEventListener('click', () => {
+  const anyClosed = all.some(u => !u.hidden && !u.open);
+  all.forEach(u => { if (!u.hidden) u.open = anyClosed; });
+});
+const syncFold = () => { $('fold').textContent = all.some(u => !u.hidden && !u.open) ? 'Open all' : 'Close all'; };
+all.forEach(u => u.addEventListener('toggle', syncFold));
+syncFold();
+
+/* The list is built by JavaScript, so jump to #unit-N after it exists (and open it). */
+if (location.hash.length > 1) {
+  let t = null;
+  try { t = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (_) { t = null; }
+  if (t) { if (t.tagName === 'DETAILS') t.open = true; t.scrollIntoView({ block: 'start' }); }
+}
+</script>
+</body>
+</html>
